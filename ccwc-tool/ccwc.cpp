@@ -12,6 +12,24 @@ int countLine(ifstream& file){
     return count; 
 }
 
+int countWord(ifstream& file){
+    int count = 0; 
+    string word; 
+    while (file >> word){
+        count++; 
+    }
+    return count; 
+}
+
+int countChars(ifstream& file){
+    int count = 0; 
+    char c; 
+    while(file.get(c)){
+        count++; 
+    }
+    return count; 
+}
+
 int main(int argc, char* argv[]){ 
     if(argc < 2 || argc > 3){
         cout << "Please refer the correct usage, use '-h' or '--help' for the list of operations:" << endl; 
@@ -52,10 +70,14 @@ int main(int argc, char* argv[]){
         file.seekg(0);
     }
     else if(argv2 == "-w"){
+        int wordcount = countWord(file);
+        cout << wordcount << " " << filename << "\n";
         file.clear();
         file.seekg(0);
     }
     else if(argv2 == "-m"){
+        int charcount = countChars(file); 
+        cout << charcount << " " << filename << "\n";
         file.clear();
         file.seekg(0);
     } 
